@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diloşum & Ege 🤍</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #2b1016 0%, #120507 100%);
+            color: #f7e1e5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        /* Arka plan ışıltıları */
+        .bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 71, 126, 0.15);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-1 { top: 10%; left: 10%; }
+        .glow-2 { bottom: 10%; right: 10%; }
+
+        .container {
+            background: rgba(25, 10, 13, 0.75);
+            backdrop-filter: blur(15px);
+            padding: 50px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 2px rgba(255,255,255,0.2);
+            text-align: center;
+            max-width: 650px;
+            width: 100%;
+            border: 1px solid rgba(255, 71, 126, 0.15);
+            animation: fadeIn 1.8s ease-in-out;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ff7096;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        /* Sayaç tasarımı (Daha şık ve minimal) */
+        .timer-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 35px 0;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .timer-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .time-num {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ff477e;
+            text-shadow: 0 0 15px rgba(255, 71, 126, 0.4);
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            color: #b3a2a5;
+            text-transform: uppercase;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* Hikayemiz Kısmı */
+        .our-story {
+            text-align: left;
+            margin: 35px 0;
+            padding: 20px;
+            border-left: 2px solid #ff477e;
+            background: rgba(255, 71, 126, 0.02);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .story-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        /* Duygusal Mektup Alanı */
+        .love-letter {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            text-align: center;
+            color: #e0d0d3;
+        }
+
+        .love-letter span {
+            color: #ff477e;
+            font-weight: bold;
+            border-bottom: 1px dashed rgba(255, 71, 126, 0.4);
+        }
+
+        /* Buton */
+        .heart-btn {
+            background: transparent;
+            color: #ff477e;
+            border: 2px solid #ff477e;
+            padding: 14px 40px;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            font-family: 'Comfortaa', cursive;
+        }
+
+        .heart-btn:hover {
+            background: #ff477e;
+            color: white;
+            box-shadow: 0 0 25px rgba(255, 71, 126, 0.5);
+            transform: scale(1.03);
+        }
+
+        /* Kırılgan Kalp Yağmuru */
+        .heart-particle {
+            position: absolute;
+            animation: floatUp 5s linear infinite;
+            opacity: 0;
+            bottom: -20px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="container">
+        <h1>Ege & Diloşum</h1>
+        <div class="subtitle">Sonsuzluğun İlk Sayfası</div>
+
+        <!-- Canlı Sayaç -->
+        <div class="timer-container">
+            <div class="timer-box">
+                <span class="time-num" id="days">00</span>
+                <span class="time-label">Gün</span>
+            </div>
+            <div class="timer-box">
+                <span class="time-num" id="hours">00</span>
+                <span class="time-label">Saat</span>
+            </div>
+            <div class="timer-box">
+                <span class="time-num" id="minutes">00</span>
+                <span class="time-label">Dakika</span>
+            </div>
+            <div class="timer-box">
+                <span class="time-num" id="seconds">00</span>
+                <span class="time-label">Saniye</span>
+            </div>
+        </div>
+
+        <!-- Kısa Hikaye Detayı (İçeriği kendine göre değiştirebilirsin) -->
+        <div class="our-story">
+            <div class="story-title">Her şey nasıl başladı? ✨</div>
+            <p style="font-size: 0.85rem; color: #b3a2a5; line-height: 1.6;">
+                Sıradan bir gündü ama seninle konuşmaya başladığım an o gün benim miladım oldu. Sesin, gülüşün, bana hissettirdiklerin... Sadece 1 ayda bana bir ömürlük huzur verdin.
+            </p>
+        </div>
+
+        <!-- Derin/Duygusal Mektup -->
+        <div class="love-letter">
+            "Dünyadaki milyarlarca insan arasından gelip benim kalbime dokundun ya... İşte o günden beri gökyüzü daha parlak, hayat daha anlamlı sevgilim. <span>Diloşum</span>, seninle geçen bu ilk ay, ömrüm boyunca yaşayacağım o muazzam mutluluğun sadece fragmanı biliyorum. İyi ki ellerimi tuttun, iyi ki kalbime yuva oldun. İlk ayımız kutlu olsun, seni kelimelerin yetmeyeceği kadar çok seviyorum..." ❤️
+        </div>
+
+        <!-- Sürpriz Butonu -->
+        <button class="heart-btn" onclick="createHeartRain()">Kalp Atışımı Hisset ✨</button>
+    </div>
+
+    <script>
+        // TARİH AYARI (Yıl, Ay-1, Gün, Saat, Dakika)
+        // JavaScript'te aylar 0'dan başlar! (Örn: Mayıs için 4 yazmalısın)
+        const startDate = new Date(2026, 4, 9, 0, 0, 0); 
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Daha soft ve çeşitli kalp yağmuru
+        function createHeartRain() {
+            const hearts = ['❤️', '💖', '✨', '🤍', '🌸'];
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-particle');
+                    // Rastgele bir emoji seç
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; // 3-6 sn arası
+                    heart.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => { heart.remove(); }, 5000);
+                }, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
